@@ -1,94 +1,60 @@
 import React from 'react';
 
-const App: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-gray-100 font-sans">
-      <div className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Header */}
-          <div className="mb-12">
-            <h1 className="text-6xl sm:text-7xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 animate-fade-in">
-              Welcome to jray.me
-            </h1>
-            <p className="text-xl sm:text-2xl text-gray-300 mb-8">
-              Your personal web space
-            </p>
-          </div>
+export const hub = 'https://trustnodelogic.com/';
+export const sections = [
+  { path: 'projects', title: 'Audio tools', detail: 'Play browser synths and samplers', url: hub + 'projects.html' },
+  { path: 'music', title: 'Music', detail: 'Listen to loserdub and VISION', url: hub + 'music.html' },
+  { path: 'field-notes', title: 'Field notes', detail: 'Read about AI and music provenance', url: hub + 'field-notes.html' },
+  { path: 'about', title: 'About Justin Ray', detail: 'Explore the artist archive', url: hub + 'about.html' },
+];
 
-          {/* Main Content Area */}
-          <div className="bg-gray-800 bg-opacity-50 backdrop-blur-sm rounded-2xl shadow-2xl p-8 sm:p-12 mb-8">
-            <div className="space-y-6">
-              <div className="text-center">
-                <svg 
-                  className="w-24 h-24 mx-auto mb-6 text-cyan-400" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round" 
-                    strokeWidth={2} 
-                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" 
-                  />
-                </svg>
-                <h2 className="text-3xl font-semibold mb-4 text-white">
-                  Ready to Build
-                </h2>
-                <p className="text-gray-300 text-lg leading-relaxed">
-                  This is your blank canvas. Add your own content, components, and pages here.
-                  <br />
-                  Start by editing <code className="bg-gray-700 px-2 py-1 rounded text-cyan-300">App.tsx</code>
-                </p>
-              </div>
+function Arrow() {
+  return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="2" fill="none" />
+  </svg>;
+}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-gray-700 bg-opacity-50 rounded-lg p-6">
-                  <h3 className="text-xl font-semibold mb-2 text-cyan-400">📁 Add Files</h3>
-                  <p className="text-gray-300 text-sm">
-                    Add your own HTML, CSS, and JavaScript files to this project
-                  </p>
-                </div>
-                <div className="bg-gray-700 bg-opacity-50 rounded-lg p-6">
-                  <h3 className="text-xl font-semibold mb-2 text-purple-400">⚡ Built with Vite</h3>
-                  <p className="text-gray-300 text-sm">
-                    Fast development server with hot module replacement
-                  </p>
-                </div>
-                <div className="bg-gray-700 bg-opacity-50 rounded-lg p-6">
-                  <h3 className="text-xl font-semibold mb-2 text-pink-400">🎨 Styled with Tailwind</h3>
-                  <p className="text-gray-300 text-sm">
-                    Utility-first CSS framework for rapid UI development
-                  </p>
-                </div>
-                <div className="bg-gray-700 bg-opacity-50 rounded-lg p-6">
-                  <h3 className="text-xl font-semibold mb-2 text-green-400">🚀 Ready to Deploy</h3>
-                  <p className="text-gray-300 text-sm">
-                    Build with <code className="bg-gray-600 px-1 rounded">npm run build</code>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+// A stack of phase-shifted loops, printed into the page at build time.
+function Signal() {
+  return <svg className="signal" viewBox="-230 -190 460 380" aria-hidden="true" fill="none">
+    <path stroke="#393831" strokeDasharray="2 5" d="M-225 0h450M0-185v370" />
+    <g stroke="currentColor" strokeWidth="1.2" transform="translate(-16 -42) rotate(-26)">
+      {Array.from({ length: 52 }, (_, i) => (
+        <ellipse key={i} rx="144" ry="68" cx={(i - 25.5) * 2.6}
+          transform={`rotate(${i * 2.45 - 62})`} />
+      ))}
+    </g>
+    <circle r="5" fill="currentColor" />
+  </svg>;
+}
 
-          {/* Footer */}
-          <footer className="text-gray-400 text-sm">
-            <p>
-              Made with ❤️ by{' '}
-              <a 
-                href="https://jray.me" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-cyan-400 hover:text-cyan-300 transition-colors font-semibold"
-              >
-                jray.me
-              </a>
-            </p>
-          </footer>
+export default function App() {
+  return <>
+    <header>
+      <a href={hub} className="brand"><span aria-hidden="true" />Trust Node Logic</a>
+      <span className="location">East Lansing, MI</span>
+    </header>
+    <main>
+      <section className="intro">
+        <div>
+          <p className="label">Justin Ray / Artist &amp; developer</p>
+          <h1>JRAY</h1>
+          <p className="bio">I build browser instruments at Trust Node Logic and release electronic music as loserdub and VISION.</p>
+          <a className="cta" href={hub}>Visit Trust Node Logic <Arrow /></a>
         </div>
-      </div>
-    </div>
-  );
-};
-
-export default App;
+        <Signal />
+      </section>
+      <nav aria-label="Explore Trust Node Logic">
+        {sections.map(({ path, url, title, detail }, i) => (
+          <a key={path} href={url}>
+            <span className="number" aria-hidden="true">0{i + 1}</span>
+            <strong>{title}</strong>
+            <span className="detail">{detail}</span>
+            <Arrow />
+          </a>
+        ))}
+      </nav>
+    </main>
+    <footer><a href={hub}>trustnodelogic.com</a><span>© Justin Ray</span></footer>
+  </>;
+}

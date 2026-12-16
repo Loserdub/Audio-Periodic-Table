@@ -1,68 +1,25 @@
-# jray.me - Personal Web Space
+# JRAY · Trust Node Logic
 
-A simple, clean starting point for your personal website or web projects.
+[Trust Node Logic](https://trustnodelogic.com/) is the official home of Justin Ray's music technology lab. This repository builds a static JRAY profile with direct links to the lab. It does not host a copy of the lab's content.
 
-## 🚀 Quick Start
+## Shareable paths
 
-**Prerequisites:** Node.js
+Append these paths to the deployed site root. The landing page links straight to each destination. Short paths also work on static hosting via an immediate HTML redirect and a visible fallback link.
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+| Path | Destination |
+| --- | --- |
+| `lab/` | [Trust Node Logic](https://trustnodelogic.com/) |
+| `projects/` | [Browser audio tools](https://trustnodelogic.com/projects.html) |
+| `music/` | [Music catalog](https://trustnodelogic.com/music.html) |
+| `field-notes/` | [Research and field notes](https://trustnodelogic.com/field-notes.html) |
+| `about/` | [Justin Ray](https://trustnodelogic.com/about.html) |
 
-2. Run the development server:
-   ```bash
-   npm run dev
-   ```
+Edit the destinations in `App.tsx`. The static links, shortcut pages and profile schema share those values. Redirects have a fixed destination, a canonical link to that destination and a noindex directive.
 
-3. Open your browser to `http://localhost:3000`
+## Build and preview
 
-## 📁 Project Structure
+Run `npm ci`, then `npm run build` and `npm run preview`. Use the production preview to test the shortcuts, which Vite creates during the build. The browser needs no JavaScript.
 
-```
-.
-├── index.html          # Main HTML file
-├── index.tsx          # React entry point
-├── App.tsx            # Main App component (start editing here!)
-├── package.json       # Dependencies and scripts
-├── vite.config.ts     # Vite configuration
-└── tsconfig.json      # TypeScript configuration
-```
+Publish the contents of `dist/` with directory indexes enabled. Relative assets work at a domain root or in a project folder. The existing GitHub Actions workflow deploys from main when GitHub Pages is configured for Actions.
 
-## ✏️ How to Add Your Content
-
-1. **Edit the main page**: Open `App.tsx` and modify the content
-2. **Add new pages**: Create new `.tsx` files and import them in `App.tsx`
-3. **Add static files**: Place images, fonts, etc. in the `public` folder (create it if needed)
-4. **Add styles**: Use Tailwind CSS classes or add custom CSS
-
-## 🛠️ Available Commands
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build locally
-
-## 🎨 Styling
-
-This project uses [Tailwind CSS](https://tailwindcss.com/) via CDN for easy styling. You can use any Tailwind classes in your components.
-
-## 📦 Building for Production
-
-```bash
-npm run build
-```
-
-The built files will be in the `dist` folder, ready to deploy to any static hosting service.
-
-## 🌐 Deploy
-
-You can deploy the `dist` folder to:
-- GitHub Pages
-- Netlify
-- Vercel
-- Any static hosting service
-
----
-
-Made with ❤️ by [jray.me](https://jray.me)
+Set the optional build environment variable `SITE_URL` to the confirmed public HTTPS address of this profile, including the trailing slash and any project folder. Without that value the page omits host-specific canonical and sharing URLs. Its structured data always references the official Trust Node Logic website, organization and person identifiers.
