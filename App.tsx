@@ -1,43 +1,60 @@
+import React from 'react';
 
-import React, { useState, useCallback } from 'react';
-import { PeriodicTable } from './components/PeriodicTable';
-import { ElementDetail } from './components/ElementDetail';
-import { ElementData } from './types';
-import { playTone } from './services/audioService';
+export const hub = 'https://trustnodelogic.com/';
+export const sections = [
+  { path: 'projects', title: 'Audio tools', detail: 'Play browser synths and samplers', url: hub + 'projects.html' },
+  { path: 'music', title: 'Music', detail: 'Listen to loserdub and VISION', url: hub + 'music.html' },
+  { path: 'field-notes', title: 'Field notes', detail: 'Read about AI and music provenance', url: hub + 'field-notes.html' },
+  { path: 'about', title: 'About Justin Ray', detail: 'Explore the artist archive', url: hub + 'about.html' },
+];
 
-const App: React.FC = () => {
-  const [selectedElement, setSelectedElement] = useState<ElementData | null>(null);
+function Arrow() {
+  return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="2" fill="none" />
+  </svg>;
+}
 
-  const handleElementClick = useCallback((element: ElementData) => {
-    setSelectedElement(element);
-    // Formula to map atomic number to a musical frequency on a logarithmic scale
-    // Base frequency of 80Hz, doubles every 24 elements (2 octaves)
-    const frequency = 80 * Math.pow(2, element.number / 24);
-    playTone(frequency);
-  }, []);
+// A stack of phase-shifted loops, printed into the page at build time.
+function Signal() {
+  return <svg className="signal" viewBox="-230 -190 460 380" aria-hidden="true" fill="none">
+    <path stroke="#393831" strokeDasharray="2 5" d="M-225 0h450M0-185v370" />
+    <g stroke="currentColor" strokeWidth="1.2" transform="translate(-16 -42) rotate(-26)">
+      {Array.from({ length: 52 }, (_, i) => (
+        <ellipse key={i} rx="144" ry="68" cx={(i - 25.5) * 2.6}
+          transform={`rotate(${i * 2.45 - 62})`} />
+      ))}
+    </g>
+    <circle r="5" fill="currentColor" />
+  </svg>;
+}
 
-  return (
-    <div className="min-h-screen bg-gray-900 text-gray-200 font-sans p-4 sm:p-6 lg:p-8">
-      <div className="text-center mb-6">
-        <h1 className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
-          The Sonic Periodic Table
-        </h1>
-        <p className="text-gray-400 mt-2">Click an element to see its details and hear its resonant tone.</p>
-      </div>
-
-      <main className="flex flex-col lg:flex-row gap-6 max-w-screen-2xl mx-auto">
-        <div className="flex-grow">
-          <PeriodicTable onElementClick={handleElementClick} selectedElementNumber={selectedElement?.number ?? null} />
+export default function App() {
+  return <>
+    <header>
+      <a href={hub} className="brand"><span aria-hidden="true" />Trust Node Logic</a>
+      <span className="location">East Lansing, MI</span>
+    </header>
+    <main>
+      <section className="intro">
+        <div>
+          <p className="label">Justin Ray / Artist &amp; developer</p>
+          <h1>JRAY</h1>
+          <p className="bio">I build browser instruments at Trust Node Logic and release electronic music as loserdub and VISION.</p>
+          <a className="cta" href={hub}>Visit Trust Node Logic <Arrow /></a>
         </div>
-        <div className="lg:w-80 lg:flex-shrink-0">
-          <ElementDetail element={selectedElement} />
-        </div>
-      </main>
-      <footer className="text-center text-gray-500 mt-8 text-sm">
-        <p>Tones generated using the Web Audio API. Frequency based on atomic number.</p>
-      </footer>
-    </div>
-  );
-};
-
-export default App;
+        <Signal />
+      </section>
+      <nav aria-label="Explore Trust Node Logic">
+        {sections.map(({ path, url, title, detail }, i) => (
+          <a key={path} href={url}>
+            <span className="number" aria-hidden="true">0{i + 1}</span>
+            <strong>{title}</strong>
+            <span className="detail">{detail}</span>
+            <Arrow />
+          </a>
+        ))}
+      </nav>
+    </main>
+    <footer><a href={hub}>trustnodelogic.com</a><span>© Justin Ray</span></footer>
+  </>;
+}

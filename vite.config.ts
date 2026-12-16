@@ -1,24 +1,20 @@
-import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { hub, sections } from './App';
+import { landingPage, shortcut } from './index';
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, '.', '');
-    return {
-      base: '/',
-      server: {
-        port: 3000,
-        host: '0.0.0.0',
-      },
-      plugins: [react()],
-      define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
-      },
-      resolve: {
-        alias: {
-          '@': path.resolve(__dirname, '.'),
-        }
+export default defineConfig({
+  base: './',
+  server: { port: 3000 },
+  plugins: [{
+    name: 'jray-static-pages',
+    transformIndexHtml(html) {
+      return landingPage(html, process.env.SITE_URL);
+    },
+    generateBundle() {
+      const links = [{ path: 'lab', title: 'Lab home', url: hub }, ...sections];
+      for (const { path, title, url } of links) {
+        this.emitFile({ type: 'asset', fileName: path + '/index.html', source: shortcut(title, url) });
       }
-    };
+    },
+  }],
 });
